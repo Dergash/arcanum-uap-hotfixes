@@ -4,6 +4,7 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use windows_sys::Win32::Foundation::CloseHandle;
 use windows_sys::Win32::System::Threading::CreateThread;
 
+mod palette_modify_fix;
 mod runtime;
 mod stuck_sleeping;
 mod voice_lines_fix;
@@ -67,6 +68,12 @@ unsafe extern "system" fn initialize_runtime(module: *mut c_void) -> u32 {
         Ok(()) => runtime.log("[DEBUG] Standpoint sleeping-condition patch installed."),
         Err(error) => runtime.log(&format!(
             "[ERROR] Unable to install standpoint sleeping-condition patch: {error}"
+        )),
+    }
+    match palette_modify_fix::install(&runtime) {
+        Ok(()) => runtime.log("[DEBUG] Palette pointer validation patch installed."),
+        Err(error) => runtime.log(&format!(
+            "[ERROR] Unable to install palette pointer validation patch: {error}"
         )),
     }
     match voice_lines_fix::install(&runtime) {
