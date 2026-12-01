@@ -34,6 +34,7 @@ Existing untracked files or build output must not be overwritten or deleted with
 - Verify the host executable is `Arcanum.exe` and compare exact bytes at every injection RVA before modifying memory; a growing range of game versions built from arcanum-ce has incompatible `Arcanum.exe` binaries
 - RVAs and injection bytes belong in `constants.rs`; memory protection and detours belong in `detour.rs`; emitted machine code belongs in `patch.rs`; installation and allocation belong in the fix module
 - Base calculations on runtime game addresses and verified RVAs, not debugger process addresses. Preserve overwritten instructions and ABI state, calculate 32-bit relative jumps from the address after the instruction, and flush instruction caches after executable-memory changes
+- When referring to reverse-engineered C code, use the `file.c#function_name` convention (for example, `background.c#background_educate_followers`); do not refer to the function name or file separately when identifying its source
 - Check Windows API return values explicitly. `NULL`/`0` is not always success. Release allocations if patch preparation fails and report actionable errors through `Runtime::log`
 - Every machine-code patch needs a synchronized `.asm` file in the fix directory that documents addresses, branch destinations, register state, and stack effects
 - Do not guess binary offsets or instruction sequences. If supplied assembly/source is insufficient to establish a trustworthy RVA or bytes, report exactly what is missing instead of inventing them
@@ -76,6 +77,7 @@ Before completion:
 ## Change Hygiene
 
 - Make surgical changes and do not reformat unrelated Rust, script, map, or data files
+- Do not use trailing periods in Markdown list items; when editing Markdown, remove trailing periods from existing list items
 - Do not edit `CHANGELOG.md`; changelogs must be prepared manually by the developer
 - Do not edit `SPOILERS.md`; spoilers must be prepared manually by the developer
 - Preserve existing file encodings and line endings where possible

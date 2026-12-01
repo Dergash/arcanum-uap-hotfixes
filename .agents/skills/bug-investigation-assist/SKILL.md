@@ -100,11 +100,11 @@ Do not tell the developer to patch the executable until the instruction boundary
 
 When values are supplied from breakpoints or dumps:
 
-1. Normalize addresses to RVAs when possible.
-2. Identify which values correspond across runs.
-3. Compare passing and failing states using the same breakpoint location.
-4. Explain every conflicting or missing value.
-5. Correlate memory changes with C source assignments and assembly writes.
+1. Normalize addresses to RVAs when possible
+2. Identify which values correspond across runs
+3. Compare passing and failing states using the same breakpoint location
+4. Explain every conflicting or missing value
+5. Correlate memory changes with C source assignments and assembly writes
 
 Prefer a small table with fields such as source value, observed value, location, and interpretation.
 

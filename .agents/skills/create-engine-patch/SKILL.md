@@ -23,7 +23,7 @@ Use this skill when a fix requires redirecting or replacing code in `Arcanum.exe
 - Individual fixes live under `engine/fixes/src/<fix-name>/`
 - Shared injection and runtime support is in `engine/fixes/src/lib.rs` and `engine/fixes/src/runtime.rs`
 - The reverse-engineered C source is in the workspace's sibling repository [arcanum-ce](../../../../arcanum-ce/) (remote: [alexbatalov/arcanum-ce](https://github.com/alexbatalov/arcanum-ce))
-- For WorldEd workflow or game-rule context, consult the local [Arcanum World Editor Manual](../bug-investigation-assist/references/Arcanum%20World%20Editor.txt) when present. If it is absent or unreadable, do not fetch or infer its contents.
+- For WorldEd workflow or game-rule context, consult the local [Arcanum World Editor Manual](../bug-investigation-assist/references/Arcanum%20World%20Editor.txt) when present. If it is absent or unreadable, do not fetch or infer its contents
 - Additional public resource-format documentation may be available at <https://github.com/Suvitruf/unity-arcanum/tree/master/documentation>
 
 Do not copy external code without accounting for licensing
@@ -63,6 +63,7 @@ Prefer the smallest replacement that is correct:
 
 - **Short conditional bypass**: redirect a branch or skip one instruction sequence
 - **Detour**: replace enough bytes for a 32-bit near `E9` jump and replay overwritten instructions in allocated patch code
+- **Direct instruction edit**: change only the verified opcode or operand when that fully fixes the behavior; do not build a detour for a one-byte branch-condition change
 
 Keep existing patch structure separate:
 
@@ -71,13 +72,20 @@ Keep existing patch structure separate:
 - `patch.rs`: machine-code generation or data
 - `<fix-name>.rs`: verification, allocation, and installation
 
+Before creating or restructuring files, inspect at least one existing fix with its installer, constants, patch generator, and `.asm` listing.
+Follow the closest existing layout and naming conventions; do not introduce a parallel structure or extra abstraction without a concrete need.
+
 ### 3. Compute and Verify Addresses
 
 Use the runtime game base plus a verified RVA, not a debugger address tied to a particular process session.
 
 `Runtime::game_address(rva)` is the pattern used by current fixes. Before writing:
 
+- Format hexadecimal addresses with the `0xFFFFFFFF` style: lowercase `0x` prefix and eight uppercase hexadecimal digits, including leading zeroes (for example, `0x000C2950`). Use this consistently in prose, constants comments, and `.asm` labels; keep encoded instruction bytes as two-digit byte values
 - Compare `PATCH_INJECTION_BYTES` with the live bytes at the RVA
+- For signature constants, comment where the address points and whether the bytes are an executable-eligibility check or the patch target. State why an eligibility signature means the fix is needed, and keep patch-target validation distinct from the version check
+- For offset constants, state the base address constant they are relative to and identify which byte or field the offset selects
+- Name opcode constants after their assembly mnemonic (for example, `JMP` or `JGE_SHORT`), not a generic role such as `BRANCH_OPCODE`; reuse them in byte signatures where applicable
 - Use a 32-bit relative displacement for near jumps
 - Calculate branch destinations from the address after the branch instruction
 - Recreate every overwritten instruction in patch code, or jump only after restoring all required state
@@ -101,9 +109,22 @@ Do not assume `0` or a null result means success; check Windows API return value
 
 ### 5. Document Machine Code
 
-Add an `.asm` file for every patch. It documents the complete generated machine-code sequence for review, including the assumed allocated base, instruction addresses, branch destinations, and comments describing register and stack effects. Keep it synchronized with the emitted bytes.
+Add a `.asm` file for every patch, following the matching format under `engine/fixes/src`:
 
-For byte arrays and constants, prefer readable named constants and comments that explain register/stack effects. Avoid opaque magic numbers unless the source or format documentation defines them.
+- For generated patch code or a detour, use the x32dbg-style listing format:
+  - Start with the established `patch.rs` documentation header and allocated-address note
+  - List emitted instructions in execution order, using Intel syntax and `arcanum.<address>` / `xxxxxNN` branch notation
+  - Align instruction comments and encoded byte lengths; include emitted instructions, replayed original instructions, branch paths, and resume destinations
+- For direct edits to existing executable instructions, use a before/after diff format instead:
+  - Start with `; the file is for illustrative purposes only to document patch result in-game`
+  - Add a `; before` block containing only the original instructions that the patch changes
+  - Add an `; after` block with the replacement instruction at each same address
+  - Write each entry as `<absolute address>: <instruction>` (for example, `0x004C2A0F: jle 0x004C2A51`); retain x32dbg Intel syntax and the original branch destination when only the condition changes
+  - Include every changed instruction exactly once in both blocks, in address order. Do not include unchanged surrounding instructions, byte lengths, or allocated-address notes; this format documents edits in the original executable, not generated patch code
+- Keep comments short and specific. Avoid prose-only pseudocode and raw byte-diff-only documents; document instructions rather than repeating their encoded bytes
+- Keep each listing synchronized with the actual emitted code or direct executable edits, including addresses and branch destinations. Verify mechanically where practical
+
+Match Rust comment style in neighboring fixes. Use comments for non-obvious behavior and machine-code/ABI details only; keep them concise, avoid narrating obvious statements, and do not duplicate the function name, request, or surrounding code in comments. In `constants.rs`, use brief comments to identify the instruction, field, or purpose of a constant and refer to `patch.asm` where appropriate. Prefer named constants for meaningful values, but do not add comments or abstractions that obscure a simple, self-explanatory byte change.
 
 ### 6. Build and Validate
 
@@ -117,7 +138,7 @@ cargo build --target i686-pc-windows-msvc -p engine-fixes
 Before declaring success:
 
 - Run the smallest relevant tests or patch-generation checks
-- Inspect the emitted code and generated assembly for expected lengths
+- Inspect the emitted code and `.asm` listing together for exact instruction order, byte lengths, branch destinations, and expected patch size
 - Confirm branch displacements are in-range
 - Confirm every return path restores the original ABI state
 - Confirm byte validation prevents incompatible game builds from being patched silently
