@@ -6,6 +6,7 @@ use windows_sys::Win32::System::Threading::CreateThread;
 
 mod palette_modify_fix;
 mod runtime;
+mod stale_animations_fix;
 mod stuck_sleeping;
 mod voice_lines_fix;
 
@@ -80,6 +81,12 @@ unsafe extern "system" fn initialize_runtime(module: *mut c_void) -> u32 {
         Ok(()) => runtime.log("[DEBUG] Voice-line file-copy patch installed."),
         Err(error) => runtime.log(&format!(
             "[ERROR] Unable to install voice-line file-copy patch: {error}"
+        )),
+    }
+    match stale_animations_fix::install(&runtime) {
+        Ok(()) => runtime.log("[DEBUG] Stale-animation handle recovery patch installed."),
+        Err(error) => runtime.log(&format!(
+            "[ERROR] Unable to install stale-animation handle recovery patch: {error}"
         )),
     }
     0
