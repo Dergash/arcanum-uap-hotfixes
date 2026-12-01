@@ -9,6 +9,8 @@ This repository contains two distinct types of fixes for Arcanum / UAP 2.0.2:
 - **Game data fixes:** a set of changed Arcanum game-data files, packaged into `Arcanum.PATCH8` and `Arcanum8.dat` for the game's module and prototype systems
 - **Game engine fixes:** runtime patches implemented in Rust and delivered as an ASI DLL (`engine_fixes.asi`). These modify original `Arcanum.exe` code in memory and support the DirectInput loader used to load the ASI
 
+Arcanum engine scripts use `.scr` files and are developer-managed, outside the agent's direct read/write workflow. Do not claim to have inspected or modified a `.scr` file unless the developer has provided an accessible representation and explicitly asked for work on it. If a bug appears to involve a script, identify that dependency and ask the developer to inspect or edit it with the appropriate tool (the WorldEd manual identifies ScriptMaker for editing scripts and dialogue), or to provide the relevant readable content. Continue investigating other accessible evidence in the meantime.
+
 ## Repository Layout
 
 - `modules/Arcanum/` contains resource changes specific to the main Arcanum module, distributed as `Arcanum.PATCH8`

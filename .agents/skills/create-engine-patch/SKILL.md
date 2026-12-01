@@ -23,9 +23,8 @@ Use this skill when a fix requires redirecting or replacing code in `Arcanum.exe
 - Individual fixes live under `engine/fixes/src/<fix-name>/`
 - Shared injection and runtime support is in `engine/fixes/src/lib.rs` and `engine/fixes/src/runtime.rs`
 - The reverse-engineered C source is in the workspace's sibling repository [arcanum-ce](../../../../arcanum-ce/) (remote: [alexbatalov/arcanum-ce](https://github.com/alexbatalov/arcanum-ce))
-- Resources format context may be available (but should not be requested unless absolutely necessary) here:
-  - <https://terra-arcanum.com/amtut/resources/worlded_manual.htm>
-  - <https://github.com/Suvitruf/unity-arcanum/tree/master/documentation>
+- For WorldEd workflow or game-rule context, consult the local [Arcanum World Editor Manual](../bug-investigation-assist/references/Arcanum%20World%20Editor.txt) when present. If it is absent or unreadable, do not fetch or infer its contents.
+- Additional public resource-format documentation may be available at <https://github.com/Suvitruf/unity-arcanum/tree/master/documentation>
 
 Do not copy external code without accounting for licensing
 Prefer repository-local source and public format documentation.
