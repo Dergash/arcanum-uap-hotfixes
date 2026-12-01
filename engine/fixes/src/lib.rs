@@ -4,6 +4,7 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use windows_sys::Win32::Foundation::CloseHandle;
 use windows_sys::Win32::System::Threading::CreateThread;
 
+mod educator_fix;
 mod palette_modify_fix;
 mod runtime;
 mod stale_animations_fix;
@@ -81,6 +82,12 @@ unsafe extern "system" fn initialize_runtime(module: *mut c_void) -> u32 {
         Ok(()) => runtime.log("[DEBUG] Voice-line file-copy patch installed."),
         Err(error) => runtime.log(&format!(
             "[ERROR] Unable to install voice-line file-copy patch: {error}"
+        )),
+    }
+    match educator_fix::install(&runtime) {
+        Ok(()) => runtime.log("[DEBUG] Educator tech-skill rank patch installed."),
+        Err(error) => runtime.log(&format!(
+            "[INFO] Unable to install Educator tech-skill rank patch: {error}"
         )),
     }
     match stale_animations_fix::install(&runtime) {
