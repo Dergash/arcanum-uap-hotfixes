@@ -168,7 +168,7 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	{353}{Then my knife will speak for me!}{}{5}{}{0}{co}
 
 {360}{Praetor sent one of his advisors, I see. But Black Root is allied with the Unified Kingdom now. I collect taxes only for Tarant.}{Praetor sent one of his advisors, I see. But Black Root is allied with the Unified Kingdom now. I collect taxes only for Tarant.}{}{}{}{}
-	{361}{I take taxz.}{}{-4}{}{fl 370}{re -10}
+	{361}{I take taxz.}{}{-4}{}{}{re -10, fl 370}
 	{362}{snork}{}{-4}{}{0}{}
       {363}{Guards dead. Give tax.}{}{-4}{gv 1003 6}{380}{}
 
