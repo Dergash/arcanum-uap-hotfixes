@@ -49,6 +49,8 @@ jobs:
 
           Copy-Item "build-output/grey-legion/modules/Arcanum/Arcanum.PATCH8" "release-grey-legion/modules/Arcanum"
           Copy-Item "build-output/grey-legion/data/Arcanum8.dat" "release-grey-legion/"
+          Copy-Item "build-output/engine/target/i686-pc-windows-msvc/release/dinput.dll" "release-grey-legion/"
+          Copy-Item "build-output/engine/target/i686-pc-windows-msvc/release/engine_fixes.asi" "release-grey-legion/"
 
       # alpha artifact will be `Major.Minor+1.patch-alpha-SHA`, i.e. `1.2.0-alpha-d063c758`
       - name: Build artifact names
