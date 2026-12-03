@@ -11,6 +11,36 @@ Check the same sections in [changelog](./CHANGELOG.md) for details on these dial
 - `(my writing` denotes player options that I had to create myself to provide access to existing but inaccessible NPC responses. I tried to keep them as simple as possible and usually just repeat similar player lines existing for other topics.
 - Dumb player options are omitted unless they lead to a different NPC response
 
+# Version 1.2.0
+
+## Grunwald has inaccessible dialogue for dumb characters
+
+>**Player**: Duh...  
+>**Grunwald**: Ah, such a shame.  A dullard has wandered into my shop.  Here...take 5 coins.  [He gives them to you.]  The gods favor those who are merciful to ones such as yourself.  
+>**Player**: Uh?  I no dullerd!  I smash you skull!  
+>**Player**: Exit.  
+
+>**Grunwald**: Good luck to you.  May the gods have mercy on your pitiful soul...
+
+## Thorvald has inaccessible lines due to non-existing strength check for dumb characters
+
+>**Player**: Gime eye thingys NOW!!!
+>**Thorvald**: Here, take them. I don't want any trouble.
+
+## Myrth have inaccessible dialogue for female elves
+
+>**Player**: [Fluttering your eyelashes] No, I am not from around here, Myrth.  
+>**Myrth**: [He blushes slightly]  Ah...  That explains much, madam.  Well then, allow me to assist you with your journey.  [He points out a location on your map.]  That is where Qintarra lies.  But you must be cautious!  The path to Qintarra lies through Hardin's Pass, a perilous place filled with ferocious beasts and treacherous ice slicks.  I wish you a safe journey, @pcname@.
+
+## Blackroot Mayor has inaccessible floating dialogue for dumb characters
+
+>**Player**: I take taxz.  
+>**Mayour**: Yes, I am sure you will. Move along, imbecile.
+
+## Surly Virgil has inaccessible dialogue about meeting Nasrudin at the Ring of Brodgar
+>**Player**: What we do now?  
+>**Virgil(voiced)**: [Virgil appears irritated with you.] Don't you listen? Now that we have the device, we're supposed to meet Nasrudin at the Ring of Brodgar.
+
 # Version 1.1.0
 
 ## Murgo dialogue on Torin Quarry

@@ -13,26 +13,43 @@ If you only interested in reading the restored dialogue, check [spoilers](./SPOI
 
 ## Installation
 
-- Grab `Arcanum.PATCH8` from the [Releases](https://github.com/Dergash/arcanum-uap-hotfixes/releases) Assets section and put it into your `Arcanum\modules` folder
-- Grab `Arcanum8.dat` from the [Releases](https://github.com/Dergash/arcanum-uap-hotfixes/releases) Assets section and put it into your `Arcanum` root folder
+- Download archive with latest release:
+  - If you play vanilla game: [uap-hotfixes.zip](
+  https://github.com/Dergash/arcanum-uap-hotfixes/releases/latest/download/uap-hotfixes.zip)
+  - If you play [Arcanum CE](https://github.com/alexbatalov/arcanum-ce): [uap-hotfixes-ce.zip](https://github.com/Dergash/arcanum-uap-hotfixes/releases/latest/download/uap-hotfixes-ce.zip)
+  - If you want optional grey area fixes: [uap-hotfixes-grey-legion.zip](https://github.com/Dergash/arcanum-uap-hotfixes/releases/latest/download/uap-hotfixes-grey-legion.zip)
+- Unpack the archive into your `Arcanum` folder
+
+To verify that hotfixes were unpacked corretly, your Arcanum folder should look like this:
+```
+modules/Arcanum/Arcanum.PATCH8
+Arcanum.exe
+Arcanum8.dat
+dinput.dll
+engine_fixes.asi
+```
+
+`dinput.dll` and `engine_fixes.asi` aren't needed for Arcanum CE-based games
 
 ## Compatibility
 
 ### [Arcanum CE Restored](https://discord.gg/gwqBeKfFvc), [Arcanum Renaissance](https://github.com/cdomergue/arcanum-modern)
 
-Hotfixes are already included and you don't need to install this mod separately
+Hotfixes are already included and you don't need to install this mod separately  
+Take note that those mods follow their own release schedule  
 
 ### [Arcanum CE](https://github.com/alexbatalov/arcanum-ce), [Arcanum CE.combat](https://github.com/zsogg/arcanum-ce.combat)
 
-Game fixes are compatible so you can install this mod on top of them
-
-### Arcanum Multiverse, Grand Fix
-
-I haven't played with Grand Fix for many years and do not play with Multiverse Edition at all, so at this moment can't confirm if these fixes are compatible with them.
+Game fixes are compatible so you can install this mod on top of them  
+Engine fixes aren't compatible but I post all my investigations on engine bugs in [Arcanum CE](https://github.com/alexbatalov/arcanum-ce/issues) repo so other projects could port them
 
 ### Vanilla 1.0.7.4
 
 You need to have [UAP 2.0.2](https://terra-arcanum.com/drog/uap.html) installed for these hotfixes to work
+
+### Arcanum Multiverse, Grand Fix
+
+I haven't played with Grand Fix for many years and do not play with Multiverse Edition at all, so at this moment can't confirm if these fixes are compatible with them.
 
 ## ✅ Usage Restrictions
 
