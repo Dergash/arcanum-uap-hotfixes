@@ -12,12 +12,12 @@ jobs:
     runs-on: windows-2022
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
       
       - name: Download build output
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: build-output
           path: build-output
@@ -70,21 +70,21 @@ jobs:
           "artifact_name_grey_legion=$nextVersion-grey-legion-alpha-$hash" >> $env:GITHUB_OUTPUT
 
       - name: Upload alpha
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.version.outputs.artifact_name }}
           path: release/
           if-no-files-found: error
       
       - name: Upload alpha-ce
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.version.outputs.artifact_name_ce }}
           path: release-ce/
           if-no-files-found: error
 
       - name: Upload alpha-grey-legion
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.version.outputs.artifact_name_grey_legion }}
           path: release-grey-legion/
