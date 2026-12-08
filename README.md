@@ -2,7 +2,7 @@
 
 [![Alpha build](https://github.com/Dergash/arcanum-uap-hotfixes/actions/workflows/alpha-build.yml/badge.svg)](https://github.com/Dergash/arcanum-uap-hotfixes/actions/workflows/alpha-build.yml)
 
-Unofficial hotfixes for the [Unofficial Arcanum Patch](https://terra-arcanum.com/drog/uap.html)
+Unofficial hotfixes for the [Unofficial Arcanum Patch](https://www.nexusmods.com/arcanumofsteamworksandmagickobscura/mods/26)
 
 While UAP does a great job of fixing an enourmous amount of various Arcanum bugs, after countless of walkthroughs some issues are still discovered.  
 This hotfix intends to address them in games with UAP 2.0.2 installed.
