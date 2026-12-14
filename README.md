@@ -2,7 +2,7 @@
 
 [![Alpha build](https://github.com/Dergash/arcanum-uap-hotfixes/actions/workflows/alpha-build.yml/badge.svg)](https://github.com/Dergash/arcanum-uap-hotfixes/actions/workflows/alpha-build.yml)
 
-Unofficial hotfixes for the [Unofficial Arcanum Patch](https://www.nexusmods.com/arcanumofsteamworksandmagickobscura/mods/26)
+Unofficial hotfixes for the [Unofficial Arcanum Patch](https://terra-arcanum.com/drog/uap.html)
 
 While UAP does a great job of fixing an enourmous amount of various Arcanum bugs, after countless of walkthroughs some issues are still discovered.  
 This hotfix intends to address them in games with UAP 2.0.2 installed.
@@ -13,16 +13,19 @@ If you only interested in reading the restored dialogue, check [spoilers](./SPOI
 
 ## Installation
 
-- Download archive with latest release:
-  - If you play vanilla game: [uap-hotfixes.zip](
-  https://github.com/Dergash/arcanum-uap-hotfixes/releases/latest/download/uap-hotfixes.zip)
-  - If you play [Arcanum CE](https://github.com/alexbatalov/arcanum-ce): [uap-hotfixes-ce.zip](https://github.com/Dergash/arcanum-uap-hotfixes/releases/latest/download/uap-hotfixes-ce.zip)
-  - If you want optional grey area fixes: [uap-hotfixes-grey-legion.zip](https://github.com/Dergash/arcanum-uap-hotfixes/releases/latest/download/uap-hotfixes-grey-legion.zip)
-- Unpack the archive into your `Arcanum` folder
+Download archive with latest release:
+
+| Version | Download link |
+| --- | --- |
+| Vanilla | [uap-hotfixes.zip](https://github.com/Dergash/arcanum-uap-hotfixes/releases/latest/download/uap-hotfixes.zip) |
+| [Arcanum CE](https://github.com/alexbatalov/arcanum-ce) | [uap-hotfixes-ce.zip](https://github.com/Dergash/arcanum-uap-hotfixes/releases/latest/download/uap-hotfixes-ce.zip) |
+| Optional grey area fixes | [uap-hotfixes-grey-legion.zip](https://github.com/Dergash/arcanum-uap-hotfixes/releases/latest/download/uap-hotfixes-grey-legion.zip) |
+
+Unpack the archive into your `Arcanum` folder
 
 To verify that hotfixes were unpacked corretly, your Arcanum folder should look like this:
 ```
-modules/Arcanum/Arcanum.PATCH8
+modules/Arcanum.PATCH8
 Arcanum.exe
 Arcanum8.dat
 dinput.dll
@@ -62,5 +65,5 @@ Incorporation of these fixes into other fix packs is allowed and though I'll be 
 
 - Troika Games for this amazing game
 - [Drog Black Tooth](https://terra-arcanum.com/drog) for his many years of work on patching and polishing the game
-- [Alexander Batalov](https://github.com/alexbatalov) for his work on [arcanum-ce](https://github.com/alexbatalov/arcanum-ce) which helped me with solving IA check issue 
+- [Alexander Batalov](https://github.com/alexbatalov) for his work on [arcanum-ce](https://github.com/alexbatalov/arcanum-ce) which helped me with fixing various engine bugs 
 - [Arcanum Discord community](https://discord.gg/KT7sRzY) for all their suggestions and reports
