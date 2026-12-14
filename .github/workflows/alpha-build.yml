@@ -24,10 +24,10 @@ jobs:
 
       - name: Prepare alpha
         run: |
-          New-Item -ItemType Directory -Force -Path "release/modules/Arcanum"
+          New-Item -ItemType Directory -Force -Path "release/modules"
           New-Item -ItemType Directory -Force -Path "release/data"
 
-          Copy-Item "build-output/modules/Arcanum/Arcanum.PATCH8" "release/modules/Arcanum/"
+          Copy-Item "build-output/modules/Arcanum/Arcanum.PATCH8" "release/modules/"
           Copy-Item "build-output/data/Arcanum8.dat" "release/"
           Copy-Item "build-output/engine/target/i686-pc-windows-msvc/release/dinput.dll" "release/"
           Copy-Item "build-output/engine/target/i686-pc-windows-msvc/release/engine_fixes.asi" "release/"
@@ -35,19 +35,19 @@ jobs:
       # no engine fixes
       - name: Prepare alpha for arcanum-ce
         run: |
-          New-Item -ItemType Directory -Force -Path "release-ce/modules/Arcanum"
+          New-Item -ItemType Directory -Force -Path "release-ce/modules"
           New-Item -ItemType Directory -Force -Path "release-ce/data"
 
-          Copy-Item "build-output/modules/Arcanum/Arcanum.PATCH8" "release-ce/modules/Arcanum/"
+          Copy-Item "build-output/modules/Arcanum/Arcanum.PATCH8" "release-ce/modules"
           Copy-Item "build-output/data/Arcanum8.dat" "release-ce/"
 
       # grey area fixes
       - name: Prepare alpha for grey area fixes
         run: |
-          New-Item -ItemType Directory -Force -Path "release-grey-legion/modules/Arcanum"
+          New-Item -ItemType Directory -Force -Path "release-grey-legion/modules"
           New-Item -ItemType Directory -Force -Path "release-grey-legion/data"
 
-          Copy-Item "build-output/grey-legion/modules/Arcanum/Arcanum.PATCH8" "release-grey-legion/modules/Arcanum"
+          Copy-Item "build-output/grey-legion/modules/Arcanum/Arcanum.PATCH8" "release-grey-legion/modules"
           Copy-Item "build-output/grey-legion/data/Arcanum8.dat" "release-grey-legion/"
           Copy-Item "build-output/engine/target/i686-pc-windows-msvc/release/dinput.dll" "release-grey-legion/"
           Copy-Item "build-output/engine/target/i686-pc-windows-msvc/release/engine_fixes.asi" "release-grey-legion/"
