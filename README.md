@@ -34,6 +34,12 @@ engine_fixes.asi
 
 `dinput.dll` and `engine_fixes.asi` aren't needed for Arcanum CE-based games
 
+## Does it require a new save file?
+
+Generally no, it should be safe to install midgame.  
+Be sure to clear out cache (files with randomly generated names in `Arcanum\modules\Arcanum\maps` folder), otherwise you won't see some changes.  
+In case of item changes for sold items, you might need to refresh shopkeepers inventory to see the changes (wait for a day without shopkeeper present on screen).  
+
 ## Compatibility
 
 ### [Arcanum CE Restored](https://discord.gg/gwqBeKfFvc), [Arcanum Renaissance](https://github.com/cdomergue/arcanum-modern)
