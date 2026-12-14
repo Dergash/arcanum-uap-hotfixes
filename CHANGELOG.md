@@ -1,3 +1,45 @@
+# Version 1.2.1
+
+## Regression fixes
+
+### 1.2.0 incorrectly packed Arcanum module fixes causing them to not apply
+
+In 1.2.0 `Arcanum.PATCH8` responsible for module-specific game fixes (maps, non-proto items, etc.) ended up in a wrong folder - ~~`Arcanum/modules/Arcanum/Arcanum.PATCH8`~~, when it supposed to be in `Arcanum/modules/Arcanum.PATCH8`.
+
+## Regular fixes
+
+### [Bates mansion courtyard erroneously uses Vendigroth music as ambient scheme which can overlap with actual music](https://github.com/Dergash/arcanum-uap-hotfixes/issues/68)
+Commits: [865550e](https://github.com/Dergash/arcanum-uap-hotfixes/commit/865550ec378d42773460a4cb1e9ec4984eeaa807)  
+Reported by: fatty.mcfatfat
+
+Sound schemes for map sectors supposed to have two tracks - one music and one ambient.  
+One sector in front of Bates mansion erroneously used two music tracks, where ambient was assigned to Vendigroth theme, which under certain conditions could overlap with the main music theem.
+
+### [Ashbury cemetery area erroneously uses Dernholm music](https://github.com/Dergash/arcanum-uap-hotfixes/issues/74)
+Commits: [9aaf3ca](https://github.com/Dergash/arcanum-uap-hotfixes/commit/9aaf3caf35ea8f2626ed8ccb0ae3b4e19e11331f)
+
+It's supposed to be `M.Town #400` but erroneously was assigned as `M.City (Dernholm) #700`
+
+That affects only outside of fenced area, as inside the cemetary fence there should be no music.
+
+### [The Sour Barnacle in Blackroot has a door which breaks sound scheme](https://github.com/Dergash/arcanum-uap-hotfixes/issues/78)
+Commits: [b39644b](https://github.com/Dergash/arcanum-uap-hotfixes/commit/b39644bb2aa0ae7e36d24609457995f3d22ea279)
+
+Side door to Sour Barnacle was missing tile scripts so if you entered through that door there was no ambient sound.
+Also, if you entered through the regular door, but exited through the side door, pub ambient sounds would stick with you until you change sectors.
+
+### [Annabelle's Galley pub and blacksmith in Blackroot lack ambient sound scheme](https://github.com/Dergash/arcanum-uap-hotfixes/issues/79)
+Commits: [31e3aab](https://github.com/Dergash/arcanum-uap-hotfixes/commit/31e3aabed84920004fbc88290e017b9b33a55a0d)
+
+Usually pubs and blacksmiths play their own ambient sound scheme enabled through the tile scripts, but in those two places there were none.
+
+### [Shrouded Hills south-east sector erroneously uses town music as ambient sounds, causing overlapping tracks](https://github.com/Dergash/arcanum-uap-hotfixes/issues/69)
+Commits: [12db376](https://github.com/Dergash/arcanum-uap-hotfixes/commit/12db376527d7b78b49921bb7b5deae924107e672)  
+Reported by: fatty.mcfatfat
+
+Sound schemes for map sectors supposed to have two tracks - one music and one ambient.  
+One of the sectors erroneously used `M.Town #400` music as an ambient scheme, which overlapped with actual sector music `M.Village #300`.
+
 # Version 1.2.0
 
 ## Engine fixes
