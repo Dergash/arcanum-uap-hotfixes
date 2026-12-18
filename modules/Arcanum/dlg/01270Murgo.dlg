@@ -47,11 +47,11 @@
 {59}{I'd like to know a few things about you, Murgo...}{}{5}{}{}{ce}
 {60}{What should we be doing now?}{}{5}{}{107}{}
 {61}{What do you know about this place?}{}{5}{ia 28}{114}{}
-{62}{What do you know about this place?}{}{5}{ia -28}{111}{}
+{62}{What do you know about this place?}{}{5}{ia -28, ia -26}{111}{}
 {63}{I wanna know stuff about you, Murgo!}{}{-4}{}{}{ce}
 {64}{Whut you think we should do now, Murgo?}{}{-4}{}{107}{}
 {65}{Whut you know 'bout this place?}{}{-4}{ia 28}{114}{}
-{66}{Whut you know 'bout this place?}{}{-4}{ia -28}{111}{}
+{66}{Whut you know 'bout this place?}{}{-4}{ia -28, ia -26}{111}{}
 {67}{[Back.]}{}{1}{}{48}{}
 {68}{E:}{}{1}{}{0}{}
 {70}{Uh...whut you want me to do?}{Uh...whut you want me to do?}{}{}{}{}
